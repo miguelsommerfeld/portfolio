@@ -6,6 +6,7 @@ import { ErrorFeedbackService } from '@services/error-feedback.service';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
@@ -18,5 +19,9 @@ export const routes: Routes = [
 
       return inject(Router).createUrlTree(['/']);
     },
+  },
+  {
+    path: '**',
+    redirectTo: '',
   },
 ];

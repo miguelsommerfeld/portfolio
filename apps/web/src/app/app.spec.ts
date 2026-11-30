@@ -55,4 +55,17 @@ describe('App', () => {
     expect(errorFeedback.message()).toBe(GENERIC_API_ERROR_MESSAGE);
     expect(errorFeedback.message()).not.toContain('oauth_provider_not_configured');
   });
+
+  it('should redirect unknown routes to / and render Home immediately', async () => {
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(App);
+
+    const navigated = await router.navigateByUrl('/rota-inexistente');
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(navigated).toBe(true);
+    expect(router.url).toBe('/');
+    expect(compiled.querySelector('app-home')).toBeTruthy();
+  });
 });
